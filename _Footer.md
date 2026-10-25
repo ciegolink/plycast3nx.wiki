@@ -1,0 +1,1 @@
+© 2026 [CiegoLink GmbH](https://ciegolink.com) · The missing link · [Contact](https://ciegolink.com/#kontakt) · [License](https://github.com/ciegolink/plycast3nx/blob/main/LICENSE.md) · [Third-party licenses](https://github.com/ciegolink/plycast3nx/blob/main/THIRD_PARTY_LICENSES.md) · [Imprint](https://ciegolink.com/impressum) · [Privacy](https://ciegolink.com/datenschutz)
