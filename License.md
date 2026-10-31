@@ -1,11 +1,12 @@
 # License: Free & Pro
 
-Every installation starts as **Free** – fully usable for one channel, no activation. **Pro** unlocks up to four channels, SCTE-104, As-Run export to MariaDB/MySQL and unlimited Logos, CGs and users.
+Every installation starts with a **30-day Pro trial**, then continues as **Free** – fully usable for one channel, no activation. **Pro** unlocks up to four channels, SCTE-104, As-Run export to MariaDB/MySQL and unlimited Logos, CGs and users.
 
 | | Free | Pro |
 |---|---|---|
 | Licensing | Free forever | Yearly subscription per installation |
 | Activation | None, no time limit | Online activation |
+| Trial | All Pro functions for the first 30 days | – |
 | Channels | 1 | Up to 4 |
 | SCTE-104 via DeckLink and IP | – | ✓ |
 | As-Run export to MariaDB / MySQL | – | ✓ |
@@ -13,9 +14,23 @@ Every installation starts as **Free** – fully usable for one channel, no activ
 | Users | 2 | Unlimited |
 | Updates | Included | Included |
 
-**Included in both:** playlists, templates and emergency list · plugins and APIs · MXF conversion with loudness · web upload and SFTP · output monitoring and email alerts.
+**Included in both:** playlists, templates and emergency list · plugins and APIs · Media Convert (all modules) · web upload and SFTP · output monitoring and email alerts.
 
 **Upgrade to Pro** directly in PlyCast under **Settings → License**.
+
+## 30-day Pro trial
+
+- Starts automatically with the **first start** of PlyCast – no key, no sign-up, no internet needed.
+- All Pro functions are available: up to four channels, SCTE-104, MariaDB export, unlimited Logos, CGs and users.
+- **Settings → License** shows *PlyCast Pro Trial – n days left* and the end date; the footer shows *Pro Trial*. From seven days before the end a notice appears.
+- Afterwards PlyCast continues as **Free** automatically – see [When Pro ends](#when-pro-ends). A running broadcast is never interrupted.
+- Activating a key during the trial switches to the paid license right away.
+- Installations updated from an older version also get the 30 days, counted from the first start of 3.0.11.
+- The trial is stored on the computer and cannot be restarted by reinstalling.
+
+## Privacy
+
+**Free and the trial send nothing to CiegoLink.** The license server (`api.ciegolink.com`) is only contacted once a Pro key has been activated. The update notice asks GitHub for the latest release – without any installation or computer ID – and can be switched off with `"updates": {"check": false}`.
 
 ## Activate Pro
 
@@ -25,7 +40,7 @@ Every installation starts as **Free** – fully usable for one channel, no activ
 
 - **Daily check:** PlyCast confirms the license once a day in the background. Without internet, Pro keeps working for 14 days after the last successful check.
 - **Renewal:** the yearly subscription renews automatically – PlyCast picks up the new date by itself.
-- **Support ID:** shown under Settings → License – identifies this installation.
+- **Support ID:** shown under Settings → License – identifies this installation (`FREE-…`, `TRIAL-…` or `PRO-…`).
 
 ## Move to another computer
 
@@ -36,7 +51,7 @@ Every installation starts as **Free** – fully usable for one channel, no activ
 
 ## When Pro ends
 
-If the subscription ends or the license cannot be checked for 14 days, PlyCast falls back to Free. **A running broadcast is never interrupted:**
+If the trial or the subscription ends, or the license cannot be checked for 14 days, PlyCast falls back to Free. **A running broadcast is never interrupted:**
 
 - Channels 2–4 keep running until the next restart.
 - SCTE-104 cues are no longer sent and the MariaDB export stops.
