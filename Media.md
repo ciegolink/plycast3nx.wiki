@@ -9,7 +9,7 @@
 - Drag clips into the playlist and use the [In/Out editor](#inout-editor) to set the playable part.
 - The panel shows the free disk space on the media drive.
 - Dropping a folder adds all its clips – hold `Ctrl` while dropping for random order.
-- New or changed files are converted to MXF during indexing. Let indexing finish in the Tasks panel and review the result before air.
+- **Indexing never changes your files** unless you switch on modules under [Media Convert](#media-convert). Let indexing finish in the Tasks panel and review the result before air.
 
 > **Index protection.** If the folder appears empty, or more than half of the indexed files vanish at once, an automatic re-index stops and keeps the existing index – a drive or share that is briefly unavailable never empties your playlists. When you start the re-index yourself, PlyCast asks whether the missing entries should be removed. If the media folder is missing completely, nothing is removed.
 
@@ -29,32 +29,53 @@ Available to administrators and users with the **Upload** permission.
 
 - Double-click a clip to open **Media info**. With several clips selected (`Shift` or `Ctrl`/`⌘`), edits apply to all.
 - **Preview:** `Space` plays/pauses, `←`/`→` moves one frame (with `Shift` about one second). Click the waveform to jump.
-- **Details:** duration, video and audio format, loudness, peak, applied gain, normalisation, size, modification date, path and original file (or *deleted* if removed automatically).
+- **Details:** duration, video and audio format, loudness, peak, applied gain, **modules met** (which Media Convert modules the file already fulfils), size, modification date, path and original file (or *deleted* if removed automatically).
 - **Categories:** tick the ones that apply. A mixed state means only some files have it – clicking applies it to all. Administrators create, rename and delete categories; all users can assign them.
 - **Comment:** free note shown in the clip tooltip. With several files and differing comments, leave it empty to keep them unchanged.
 - Save with the button or `Ctrl`+`Enter`. Categories and comments survive re-indexing and are separate from the playlist categories used for AutoMatch.
 - **Delete** (bottom left) removes the selected files from the disk – see [Upload, move and delete](#upload-move-and-delete).
 
-## Media conversion (MXF)
+## Media Convert
 
-During indexing, media is converted to MXF in the channel's video standard. Video that already matches is copied 1:1, everything else is converted. The original is kept as `.bak` – e.g. `Film.mp4` becomes `Film.mxf` plus `Film.mp4.bak`. CasparCG ignores `.bak` files; older `…mp4original` backups are renamed automatically.
+Administrators find **Settings → Media Convert**. It is built from six modules that can be switched on and off individually.
 
-| Setting (Settings → PlyCast) | Effect |
-|---|---|
-| Audio normalisation | Off, peak (max. peak in dBFS) or LUFS (target, e.g. −23 LUFS). Applies at the next indexing. |
-| Broadcast-safe levels | Limits video to Y 16–235 and Cb/Cr 16–240 (full range → TV range). |
-| Colour space | HD → BT.709, SD → BT.601. |
-| Delete originals automatically | Deletes `.bak` files after each successful conversion, including existing ones. Cannot be restored. |
-| Preview proxies | Browser proxies are deleted after an unused period (1–365 days, default 14). See [Cache tab](Administration#cache-tab). |
+**Every enabled module first checks the file.** Only what does not match is converted – what already matches stays untouched. Video and audio are handled separately: if only the loudness is off, only the audio is rewritten and the video is copied 1:1.
 
-- Changing loudness, levels, colour space or video standard reconverts all media at the next re-index.
-- `transcode.max_parallel` limits simultaneous conversions; `transcode.reserve_gb` sets the disk space that must stay free.
+**All modules off (default, also after updating from an older version):** PlyCast only indexes – analysis, loudness for the waveforms, thumbnails – and never touches the original files.
 
-> **Conversion is CPU-intensive.** Plan large re-conversions off air. Clips open in a running emergency list are not reconverted.
+| # | Module | What is checked | What happens if it doesn't match |
+|---|---|---|---|
+| 1 | **Match PlyCast settings** | Resolution, frame rate, interlacing and 48 kHz stereo against the CasparCG channel | Scaled (black bars, 16:9), frame rate and interlacing converted, audio resampled |
+| 2 | **Audio level (normalisation)** | Loudness (LUFS, EBU R128) or peak (dBFS) against the target | Only the audio is rewritten with the gain; within ±0.5 dB nothing happens |
+| 3 | **Uniform file format** | Container and codec: **MXF** (XDCAM HD422 / DNxHR, PCM) or **MP4** (H.264 + AAC, video and audio bitrate selectable) | Converted; a matching codec in another container is only rewrapped. MP4 is re-encoded only from 20 % above the set bitrate |
+| 4 | **Broadcast-safe levels** | Measures Y 16–235 and Cb/Cr 16–240 (max. 1 % of the pixels of a frame outside) | Full range → TV range, then limited |
+| 5 | **Colour space** | Matrix, primaries, transfer and range (HD: BT.709, SD: BT.601) | Converted to the broadcast standard |
+| 6 | **Delete originals** | – | Deletes the `.bak` original after each successful conversion, including existing ones. Cannot be restored |
+
+- **Originals:** a converted file replaces the original, which is kept as `.bak` – e.g. `Film.mp4` becomes `Film.mp4` (converted) plus `Film.mp4.bak`, or with module 3 `Film.mxf` plus `Film.mp4.bak`. CasparCG ignores `.bak` files.
+- **Renamed files** (e.g. `.mp4` → `.mxf`) are updated in playlists, templates and emergency lists automatically.
+- **Without module 3,** files keep their container. AVI, WMV, FLV, MPG and DV are written as MOV if they have to be converted.
+- **Nothing is converted twice.** What a file fulfils is stored in the index and in the file itself – even after a lost `mediaindex.json`. Switching a module off never converts anything. Files converted by older versions are recognised.
+- **On air:** clips that are on air or cued are converted later.
+- **MP4 recommendation for HD:** 8–15 Mbit/s video, 192–320 kbit/s audio.
+- `transcode.max_parallel` limits simultaneous conversions, `transcode.reserve_gb` sets the disk space that must stay free.
+
+> **Conversion is CPU-intensive.** After saving, the media folder is re-indexed and checked for the enabled modules. Plan large conversions off air.
+
+> **Broadcast-safe levels, how exact?** The measurement samples keyframes (max. two per second) – very short overshoots between keyframes can be missed. A file that is really within the range is never converted by mistake.
+
+Settings are stored in `config.json` under `"convert"`. Preview proxies are configured under **Settings → PlyCast** – see [Cache tab](Administration#cache-tab).
 
 ## In/Out editor
 
-Double-click a clip in the playlist (or an indexed clip in a template) to open preview and In/Out editor. Changes apply only to that entry – the media file itself is never trimmed. H.264 MP4 and MOV play directly in the browser; MXF, ProRes, DNxHD and others use a 540p preview proxy, created at low priority on first open. A waveform runs under the timeline.
+Double-click a clip in the playlist (or an indexed clip in a template) to open preview and In/Out editor. Changes apply only to that entry – the media file itself is never trimmed. A waveform runs under the timeline.
+
+**Preview proxy:** the editor always loads a small 540p preview proxy – it opens much faster than the original. The first time:
+
+- **H.264 MP4 / MOV** plays the original immediately while the proxy is created in the background. The status line shows *Creating preview… 45 % (playing the original meanwhile)*; when it is ready, the player switches to the proxy at the same position.
+- **MXF, ProRes, DNxHD and others** show the progress and start as soon as the proxy is ready.
+
+Proxies have exactly the same frames as the original, so IN/OUT are frame-accurate. Unused proxies are deleted after the configured days.
 
 1. Play the preview or drag along the timeline to find a frame.
 2. Press **IN** (`I`) on the first frame and **OUT** (`O`) on the end point – the OUT frame itself is not played. Both timecodes can also be typed directly.
@@ -71,5 +92,7 @@ Double-click a clip in the playlist (or an indexed clip in a template) to open p
 | `O` | Set OUT at current frame (excluded from playback) |
 | `Shift` + `I` | Jump to IN point |
 | `Shift` + `O` | Jump to OUT point |
+
+- The frame grid is the frame rate of the **channel**, frame-accurate also at 29.97 and 59.94 fps. On interlaced channels (e.g. 1080i50) cuts are made on full frames.
 
 > A clip that has already played or is on air opens in preview-only mode – make timing changes before it reaches air.
