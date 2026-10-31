@@ -52,6 +52,7 @@ On Windows the launcher shows a tray icon – double-click it to open the web in
 2. Allow access in the Windows Firewall prompt on the trusted network (usually *Private*). If other computers cannot connect, check the firewall rules for the ports under **Settings → Info → Ports**.
 3. On a fresh install, sign in as `admin` / `admin` and set a new password (at least six characters) immediately. Existing accounts keep their passwords.
 4. As administrator, open **Settings**: confirm media folder, CasparCG host, port, channel and video layer. Check the video server status.
+   Optional: under **Settings → Media Convert** switch on the modules you want (playout format, loudness, MP4/MXF …). By default PlyCast only indexes and never changes your files – see [Media Convert](Media#media-convert).
 5. Put media into the media folder, select **Re-index media** in the left panel, then browse or search.
 6. Drag clips into the playlist in transmission order.
 7. Check the next item and the playlist end estimate, then press **Play**.
@@ -60,12 +61,14 @@ On Windows the launcher shows a tray icon – double-click it to open the web in
 
 ## Updates and version
 
-1. PlyCast checks for a newer version about every 12 hours – a notice appears next to the video server status. Click it to open the download page.
+1. PlyCast checks the [GitHub releases](https://github.com/ciegolink/plycast3nx/releases) for a newer version about every 12 hours – a notice appears next to the video server status. Click it to open the release page. Only the latest release is requested, no installation data is sent; switch it off with `"updates": {"check": false}`.
 2. **Quit PlyCast via the tray icon.** This also stops CasparCG – the broadcast is interrupted.
 3. Run the setup, then start PlyCast. Settings, playlists, users, media and your license are not affected.
 
 > **Plan updates off air.** The setup also updates CasparCG, so both must be stopped. Install updates outside air time or in a maintenance window.
 
-> **This beta stops working on 1 December 2026** (Swiss time). Install a newer version before then.
+> **Beta 3.0.11 has no expiry date.** Betas 3.0.10 and earlier stop on 1 December 2026 (Swiss time) – update before then.
+
+> **Updating from 3.0.10 or earlier:** automatic conversion is now off until you switch on modules under **Settings → Media Convert**. Files already converted are recognised and not converted again.
 
 Installed version: **Settings → Info**. “Update incomplete” means program and web interface versions don't match – run the setup again and restart PlyCast.
