@@ -2,11 +2,15 @@
 
 ## Settings
 
-Tabs: **PlyCast · As-Run MariaDB · CasparCG Server · Alerts · Users · License · Cache · Restart · Info**
+Tabs: **PlyCast · Media Convert · As-Run MariaDB · CasparCG Server · Alerts · Users · API · Cache · Restart · License · Info · Third-party licenses**
 
-- **PlyCast:** channel names, CasparCG connection, video layer, preview interval, media folder and conversion settings.
+Every tab with **Save** also has **Save & Close** – it only closes the window when saving succeeded; on an error the tab stays open with the message.
+
+- **PlyCast:** channel names, CasparCG connection, video layer, preview interval, live stream quality, media folder and preview proxy retention.
+- **Media Convert** (administrators): six switchable modules that check every file and only convert what doesn't match – see [Media Convert](Media#media-convert).
 - **Alerts (email):** video server disconnection, playlist end, rejected playback commands, missing files and frozen, black or silent output. After a crash the launcher emails the last console lines. Set SMTP and recipients, save, send a test email.
 - **Info:** version, installation-specific web and SFTP ports, API links.
+- **Third-party licenses:** open-source components included in PlyCast (CasparCG, FFmpeg …). Not to be confused with **License**, which shows your PlyCast edition.
 - CasparCG connection changes apply within about a second; server configuration or video mode changes may need a restart – plan them off air.
 
 Users: see [Users, SFTP & API](Users-SFTP-API). License: see [License](License).
