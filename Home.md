@@ -4,7 +4,7 @@
 
 Step by step through installation, port planning, playlists, on-air operation, automation and troubleshooting – the operator guide for PlyCast 3NX, the playout control for [CasparCG](https://github.com/CasparCG/server).
 
-> **Beta 3.0.10** – expires **1 December 2026** (Swiss time). Install a newer version before then. See [Changelog](Changelog).
+> **Beta 3.0.11** – no expiry date anymore. Older betas (3.0.10 and earlier) stop on 1 December 2026: update before then. See [Changelog](Changelog).
 
 **The browser does not have to stay open.** The server keeps the playlist and playout state – only the PlyCast server and CasparCG must keep running.
 
@@ -14,6 +14,7 @@ Step by step through installation, port planning, playlists, on-air operation, a
 |---|---|
 | 🛠 **Setup** | [Installation & first run](Installation) |
 | ▶ **On air** | [Playlist & on air](Playlist-and-On-Air) |
+| 🎞 **Media** | [Media & Media Convert](Media) |
 | 🎨 **Graphics** | [Logos, CGs & categories](Graphics) |
 | 🧯 **Help** | [Troubleshooting](Troubleshooting) |
 
@@ -28,6 +29,7 @@ Tested on Windows 11 with current updates and current Blackmagic DeckLink driver
 | | Free | Pro |
 |---|---|---|
 | Licensing | Free forever – no activation, no time limit | Yearly subscription per installation, online activation |
+| Trial | All Pro functions for the first 30 days | – |
 | Channels | 1 | Up to 4 |
 | SCTE-104 (DeckLink and IP) | – | ✓ |
 | As-Run export to MariaDB / MySQL | – | ✓ |
@@ -35,7 +37,7 @@ Tested on Windows 11 with current updates and current Blackmagic DeckLink driver
 | Users | 2 | Unlimited |
 | Updates | Included | Included |
 
-**Included in both:** playlists, templates and emergency list · plugins and APIs · MXF conversion with loudness · web upload and SFTP · output monitoring and email alerts. See [License](License).
+**Included in both:** playlists, templates and emergency list · plugins and APIs · Media Convert (all modules) · web upload and SFTP · output monitoring and email alerts. See [License](License).
 
 **Upgrade to Pro** directly in PlyCast under **Settings → License**.
 
@@ -45,7 +47,7 @@ Tested on Windows 11 with current updates and current Blackmagic DeckLink driver
 
 1. [Installation & first run](Installation)
 2. [Interface & channels](Interface-and-Channels)
-3. [Media](Media)
+3. [Media & Media Convert](Media)
 4. [Playlist & on air](Playlist-and-On-Air)
 5. [Playlist functions & emergency list](Playlist-Functions)
 6. [Templates & plugins](Templates-and-Plugins)
