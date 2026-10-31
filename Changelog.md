@@ -2,7 +2,22 @@
 
 The installed version is shown under **Settings → Info**. How to update: [Installation → Updates and version](Installation#updates-and-version). Downloads: [Releases](https://github.com/ciegolink/plycast3nx/releases).
 
-## 3.0.10 – Latest
+## 3.0.11 – Latest
+
+> **Important when updating:** automatic conversion is now off until you switch on modules under **Settings → Media Convert**. Files already converted by earlier versions are recognised and not converted again.
+
+- **No expiry date:** this beta no longer stops on 1 December 2026.
+- **Media Convert:** new settings tab with six switchable modules – match playout settings, audio level, uniform format (MXF or **MP4** with selectable bitrates), broadcast-safe levels, colour space, delete originals. Every module checks the file first and only converts what doesn't match; video and audio are handled separately. [More](Media#media-convert)
+- With all modules off, PlyCast only indexes and never changes your files.
+- **30-day Pro trial** for every installation, then Free automatically. [More](License#30-day-pro-trial)
+- **Privacy:** Free and the trial send nothing to CiegoLink; the update notice now uses GitHub releases. [More](License#privacy)
+- **SCTE-104 with your own XML** (Medialooks format, `multiple_operation_message`) – event ID and pre-roll filled in automatically. [More](Playlist-Functions#own-xml)
+- **In/Out editor:** always uses the small preview proxy; MP4/MOV play immediately while the proxy is created, with progress. Frame-accurate also at 29.97 and 59.94 fps. [More](Media#inout-editor)
+- **Save & Close** in all settings tabs.
+- Settings tab *Licenses* renamed to **Third-party licenses**.
+- All eight interface languages complete.
+
+## 3.0.10
 
 - **Free and Pro editions:** Free runs one channel, Pro adds up to four channels, SCTE-104, MariaDB export and unlimited Logos, CGs and users. [Compare](License)
 - **License** tab: activate, check, deactivate and move Pro. [More](License)
