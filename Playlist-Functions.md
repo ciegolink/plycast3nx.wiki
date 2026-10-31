@@ -32,7 +32,7 @@ Sends ad-insertion or segmentation cues at a scheduled time. Choose the output i
 
 1. **DeckLink only – prepare CasparCG:** in the CasparCG form enable VANC for the DeckLink consumer, set pixel format to 10-bit YUV and set `scte104-line` (0 = off). Restart CasparCG.
 2. **Insert start and end item:** Break Start before the segment, Break End after it. The duration is calculated automatically; the end takes the event ID of the start.
-3. **Choose the signal:** `splice_request` (program ID, avail num, avails expected) or `time_signal` + segmentation descriptor (segmentation type, UPID type, UPID; under *Advanced* segment numbers and delivery restrictions).
+3. **Choose the signal:** `splice_request` (program ID, avail num, avails expected), `time_signal` + segmentation descriptor (segmentation type, UPID type, UPID; under *Advanced* segment numbers and delivery restrictions) or [your own XML](#own-xml).
 4. **Check timing and output:** pre-roll (default 6000 ms), output delay CasparCG → SDI (default 120 ms, subtracted from the pre-roll), DeckLink device or inserter IP.
 
 > **Pre-roll.** What arrives downstream is the set value minus output delay and send time. Encoders often reject cues with less than about 4 s pre-roll (result code `122`, “pre-roll too small”) – then no SCTE-35 is created. Keep 6000 ms; entries from older versions keep 4000 ms and should be changed.
@@ -44,6 +44,48 @@ Sends ad-insertion or segmentation cues at a scheduled time. Choose the output i
 ```
 tsp -I srt --caller host:port -P tables --pid 500 -O drop
 ```
+
+### Own XML
+
+Some inserters, encoders or partners supply the exact SCTE-104 message they need. Choose the signal **Custom XML (SCTE104 multiple_operation_message)** and paste it – in the format of the [Medialooks SDK](https://support.medialooks.com/hc/en-us/articles/7220545354898-SCTE-104-List-of-available-Multiple-Operation-Message-and-XML). **Insert example** fills in a working template (time_signal + segmentation, Break Start).
+
+PlyCast translates the XML into the binary SCTE-104 message and sends it like the other signals – via DeckLink (VANC) or IP. Output, pre-roll, output delay and event ID work as usual.
+
+```xml
+<SCTE104 line=12>
+    <multiple_operation_message>
+        <message_number>auto</message_number>
+        <ops>
+            <op>
+                <opID>260</opID>
+                <data>
+                    <time_signal_request_data>
+                        <pre-roll_time>auto</pre-roll_time>
+                    </time_signal_request_data>
+                </data>
+            </op>
+            <op>
+                <opID>267</opID>
+                <data>
+                    <insert_segmentation_descriptor_request_data>
+                        <segmentation_event_id>auto</segmentation_event_id>
+                        <duration>120</duration>
+                        <segmentation_upid_type>9</segmentation_upid_type>
+                        <segmentation_upid>SIGNAL:ABC123</segmentation_upid>
+                        <segmentation_type_id>34</segmentation_type_id>
+                    </insert_segmentation_descriptor_request_data>
+                </data>
+            </op>
+        </ops>
+    </multiple_operation_message>
+</SCTE104>
+```
+
+- **`auto`** (or leaving the field out) for `message_number`, `splice_event_id` / `segmentation_event_id` and `pre_roll_time`: PlyCast fills in the event ID and the remaining pre-roll at send time. All other values are sent exactly as in the XML.
+- **Supported operations:** `splice_request` (257), `splice_null` (258), `time_signal` (260), `insert_descriptor` (264), `DTMF` (265), `avail` (266), `segmentation` (267, incl. sub-segment fields), `proprietary_command` (268), `insert_tier` (271), `insert_time_descriptor` (272), `inject_section_data` (256). Any other opID: put its data as hex directly into `<data>`.
+- **Checked when saving:** a faulty XML is rejected with a clear message, e.g. *SCTE-104 XML invalid: <segmentation_type_id> missing* – never only on air.
+- Only `multiple_operation_message` can be pasted. `single_operation_message` (init, alive …) belongs to the TCP handshake, which PlyCast does itself.
+- `line=12` is read but not used – the VANC line is set on the DeckLink consumer (`scte104-line`).
 
 For a reusable ad break see [Templates & plugins](Templates-and-Plugins#ad-break-template).
 
