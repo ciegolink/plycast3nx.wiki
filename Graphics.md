@@ -12,7 +12,23 @@ Administrators create categories, Logos and CGs in the right panel. PlyCast Free
 | **File** | Upload alpha graphics (supported MOV, PNG or TGA) to `/_Overlays` via SFTP with an administrator account. They are stored in `overlays/` and appear in the picker without re-index. Make sure CasparCG can play the codec and alpha format. |
 | **URL / HTML** | An external `http(s)://` page, or an HTML file uploaded to `/_CG` – e.g. `http://localhost:8000/cg/lower-third.html` when CasparCG and PlyCast share a host. If CasparCG runs elsewhere, use an address that machine can reach. |
 
-> **URLs are loaded exactly as entered** – no query is added. Clip-specific data (title, countdown) should be fetched by the HTML page from the [Now playing API](Now-Playing-API). Because the URL doesn't change, a Logo spanning several clips doesn't reload.
+> **`/cg/` needs the setting “Allow /cg/ without login”** under **Settings → API** (administrators, off by default) – otherwise CasparCG gets PlyCast's login page. Anyone who can reach the server can then read these files, so never put passwords in them.
+
+### Clip data in the URL
+
+Nothing is added to a URL by itself – a Logo spanning several clips doesn't reload. To pass clip data to an HTML page, write placeholders into the URL. PlyCast fills them in for each clip, URL-encoded:
+
+| Placeholder | Value |
+|---|---|
+| `{title}` | Comment from the media info, otherwise the file name |
+| `{comment}` | Comment from the media info |
+| `{categories}` | Media categories, comma-separated |
+| `{filename}` | Path relative to the media folder |
+| `{start}` / `{end}` | Clip start / end, epoch ms |
+| `{next_title}`, `{next_comment}`, `{next_categories}`, `{next_filename}` | The same for the next clip |
+| `{next_start}` | Start of the next event, epoch ms – e.g. for a countdown |
+
+Example: `http://localhost:8000/cg/lower-third.html?show={categories}&title={title}&next={next_title}` – the page reads the values with `new URLSearchParams(location.search)`. A Logo with placeholders reloads whenever its values change. For more data use the [Now playing API](Now-Playing-API).
 
 ## Set CG timing
 
