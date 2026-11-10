@@ -6,7 +6,8 @@ Tabs: **PlyCast · Media Convert · As-Run MariaDB · CasparCG Server · Alerts 
 
 Every tab with **Save** also has **Save & Close** – it only closes the window when saving succeeded; on an error the tab stays open with the message.
 
-- **PlyCast:** channel names, CasparCG connection, video layer, preview interval, live stream quality, media folder and preview proxy retention.
+- **PlyCast:** channel names, CasparCG connection, video layer, preview interval, live stream quality, [external live stream](Playlist-and-On-Air#on-air-controls), media folder, preview proxy retention and date format.
+- **API:** endpoints, access and the option **Allow /cg/ without login** for HTML graphics – see [Graphics](Graphics#choose-a-graphic-source).
 - **Media Convert** (administrators): six switchable modules that check every file and only convert what doesn't match – see [Media Convert](Media#media-convert).
 - **Alerts (email):** video server disconnection, playlist end, rejected playback commands, missing files and frozen, black or silent output. After a crash the launcher emails the last console lines. Set SMTP and recipients, save, send a test email.
 - **Info:** version, installation-specific web and SFTP ports, API links.
