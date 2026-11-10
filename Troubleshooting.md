@@ -4,6 +4,8 @@
 |---|---|
 | White, unstyled page with lots of text and images | Clear cookies and site data for the PlyCast address, reload (hard refresh) and confirm the address. |
 | Port already in use | Stop the conflicting process or choose a free port in `config.json`, restart. Check AMCP separately from web, SFTP, live preview and output monitoring. |
+[Troubleshooting.md](https://github.com/user-attachments/files/34617864/Troubleshooting.md)
+
 | No media listed | Check the media directory, re-index, review Tasks. |
 | Files are no longer converted after the update | Conversion is now done by modules – switch them on under **Settings → Media Convert**. With all modules off PlyCast only indexes. |
 | A file is not converted although a module is on | The file already meets the module (see *Modules met* in Media info), or it is on air / cued and is converted later. Check the Tasks panel and the console log. |
