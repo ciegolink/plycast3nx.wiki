@@ -4,8 +4,6 @@
 |---|---|
 | White, unstyled page with lots of text and images | Clear cookies and site data for the PlyCast address, reload (hard refresh) and confirm the address. |
 | Port already in use | Stop the conflicting process or choose a free port in `config.json`, restart. Check AMCP separately from web, SFTP, live preview and output monitoring. |
-[Troubleshooting.md](https://github.com/user-attachments/files/34617864/Troubleshooting.md)
-
 | No media listed | Check the media directory, re-index, review Tasks. |
 | Files are no longer converted after the update | Conversion is now done by modules – switch them on under **Settings → Media Convert**. With all modules off PlyCast only indexes. |
 | A file is not converted although a module is on | The file already meets the module (see *Modules met* in Media info), or it is on air / cued and is converted later. Check the Tasks panel and the console log. |
@@ -13,6 +11,10 @@
 | Re-index fails after first installation | Create a `bin` folder inside `webdoc` if missing, restart PlyCast, re-index. |
 | File unavailable | Run the playlist file check; confirm the file is in the media folder at the indexed path. |
 | Server disconnected | Video server indicator, CasparCG host/port in Settings, As-Run log. |
+| CasparCG crashes or restarts repeatedly | Usually the DeckLink driver (Desktop Video) or the graphics card. Update the driver; if you output over NDI only, remove the DeckLink output. |
+| CasparCG shows the PlyCast login page instead of a CG | Enable **Allow /cg/ without login** under Settings → API. |
+| “External live stream not reachable” | HLS address (`.m3u8`), CORS on the stream server, HTTPS for both. |
+| Plugin: `TypeError: unhashable type: 'slice'` | A `return {"template": ...}` ended up in a helper function – move it to the end of `InitLoad()`. |
 | Unexpected timing | Compare server clock, clip IN/OUT and Wait, Fixstart and Goto entries. |
 | No browser live preview | Try still-image mode and check playout state separately – a missing preview doesn't prove output is stopped. |
 | Emergency list on air | Playlist ended or a clip failed. Check the As-Run log, fix file or playlist; playback continues with the next item. |
