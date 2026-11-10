@@ -9,7 +9,7 @@ Drag a function from the right panel into the playlist and edit its settings. Do
 | **Comment** | Operator note – no duration, no playback. |
 | **Wait** | Duration in `HH:mm:ss`. The video layer is cleared during the wait. |
 | **Pause** | Holds the last frame on air until **TAKE** or **NEXT**. The clip below is cued and starts immediately on release; the playlist shows “waiting for TAKE”. Start times after a Pause are estimates. Typical use: waiting for a live link. |
-| **Fixstart** | Sets a server date and time for the following item. Earlier material may be cut, arriving early leaves a gap. A past time is ignored when Play is pressed. |
+| **Fixstart** | Sets a server date and time for the following item. Earlier material may be cut, arriving early leaves a gap. A past time is ignored when Play is pressed. See [below](#fixstart-gaps-overruns-and-repeating-days). |
 | **Goto** | Jumps to the item below a chosen Comment, creating a loop. The Comment must contain text and sit above the Goto; entries after the Goto can't be reached while the loop runs. To end the loop, stop playout or deliberately change the playlist. |
 | **SCTE-104** (Pro) | Ad-insertion or segmentation cues – see below. |
 | **HTTP API** | Calls a URL at the item's start time – see below. |
@@ -20,6 +20,25 @@ Drag a function from the right panel into the playlist and edit its settings. Do
 2. Place one or more clips below it. At least one item between Comment and Goto must have a positive duration.
 3. Drag a Goto below the last clip, double-click it and choose `Loop start` as target.
 4. Check the order **Comment → clips → Goto**, start playout and watch the first jump back.
+
+**End a loop:** select its start Comment and press `Delete` – also when it has already played. PlyCast asks first; the playlist then continues after the Goto. *Remove played* never deletes a loop start while a Goto still points to it.
+
+## Fixstart: gaps, overruns and repeating days
+
+Each Fixstart row shows what happens before it:
+
+| Shown | Meaning |
+|---|---|
+| *Gap of 00:12:30 before* (blue) | The material before ends early – this much more fits. |
+| *Overrun 00:04:10 – will be cut* (red) | The material before is too long and is cut at the Fixstart. |
+| *On time* (green) | The material ends exactly at the Fixstart. |
+| *In the past – ignored* (grey) | The time has passed; the Fixstart has no effect. |
+
+`≈` marks an estimate – after a Pause the real times are only known after TAKE.
+
+**Adopt the date on insert** (checkbox in the Fixstart, marked ↻): the Fixstart keeps its time and takes the date of the day the playlist reaches it – when a template is inserted and on every pass of a Goto loop. Up to 1 h late still counts as the same day. Without the tick the Fixstart keeps its date.
+
+Typical use: save a whole day – sign-on, programmes, breaks, off-air – as one template with ↻ Fixstarts and drop it in on any day, or loop a daily schedule.
 
 ## SCTE-104 (Pro)
 
