@@ -4,8 +4,10 @@
 
 1. Drag media into the playlist at the required position; reorder by dragging.
 2. Click to select, use multi-selection for several items, then move or remove the selection.
-3. Check start times, durations and filenames. The header offers **Go to ON AIR** and **Clean Playlist** (removes items already played).
-4. The top bar shows the on-air countdown, the next item and the estimated playlist end.
+3. Check start times, durations and filenames. The header offers **Go to ON AIR**, **Clean up** (*Remove played* · *Clear playlist*), **Emergency List** and the search field.
+4. The top bar shows the on-air countdown, the next item and the playlist end with its date – Fixstarts included – plus the time to the next Fixstart. With an active Goto loop it shows *Loop*.
+
+Dates show the month as a word, e.g. *Thu 5 Nov*. Set your own format under **Settings → PlyCast → Date format**, e.g. `ddd DD/MM/YYYY` (`ddd` Thu · `dddd` Thursday · `D`/`DD` day · `M`/`MM` month · `MMM`/`MMMM` month name · `YY`/`YYYY` year · `[text]` as is). It applies to this browser; empty = browser format.
 
 > Playlist edits are saved on the server. If another tab changes the playlist, the interface may reload – recheck the order before going on air.
 
@@ -35,7 +37,10 @@ Shortcuts work when the playlist has focus and you are not typing in a field or 
 | Action | How |
 |---|---|
 | Select | Click. `Shift`+click selects a range, `Ctrl`/`⌘`+click toggles single items. |
-| Delete | `Delete` or `Backspace` |
+| Select all | `Ctrl`+`A` / `⌘`+`A` |
+| Search | `Ctrl`+`K` – shows only matching items and selects them. `Enter`, then `Delete` removes them all. `Esc` shows everything again. |
+| Delete | `Delete` or `Backspace` – also played items above ON AIR, e.g. a loop start. |
+| Remove played | `Ctrl`+`Shift`+`F5` – deletes everything played; a loop start stays while a Goto points to it. |
 | Copy | `Ctrl`+`C` / `⌘`+`C` |
 | Paste | `Ctrl`+`V` / `⌘`+`V` – before the first selected item, or at the end. |
 | Add media | Drag a file from the media browser; drag a folder to add all its media; hold `Ctrl` while dropping to shuffle. |
@@ -62,7 +67,9 @@ See [Logos, CGs & categories](Graphics).
 | **Next** | Advances to the next playlist entry. |
 | **Take** | Starts the one selected item after its cue time. Also releases a Pause. |
 
-**Preview and live stream:** the preview shows still images or a live stream with mute control and audio meter. Administrators set the stream quality under **Settings → PlyCast**; a running stream restarts with the new quality. The stream only runs while someone is watching and playout is running. The video server indicator is independent of the browser preview.
+**Preview and live stream:** the preview shows still images or a live stream with mute control and audio meter.
+
+**External live stream (output monitoring):** under **Settings → PlyCast → External live stream** enter the HLS address (`.m3u8`) of the stream that actually goes out. The live preview then shows the real output – also when a router switches away from PlyCast – and PlyCast starts no stream of its own. Per channel. The stream server must allow browser access (CORS); with HTTPS for PlyCast the stream must use HTTPS too. RTMP, SRT and NDI can't be played directly. Administrators set the stream quality under **Settings → PlyCast**; a running stream restarts with the new quality. The stream only runs while someone is watching and playout is running. The video server indicator is independent of the browser preview.
 
 | Quality | Resolution | Bitrate |
 |---|---|---|
