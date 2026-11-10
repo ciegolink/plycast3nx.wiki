@@ -6,6 +6,7 @@
 |---|---|
 | `GET /api/nowplaying` | All channels. |
 | `GET /api/nowplaying?ch=2` | One channel. Unknown channel → 404. |
+| `GET /api/nowplaying?upcoming=10` | The next 10 clips in `upcoming` (default 3, max 20; `0` leaves it out). Combines with `ch`. |
 | `GET /api/alarms` | Active alarms and recent problems. `?limit=` sets the count (default 50, max 500). |
 
 Example: `http://[server IP]:8000/api/nowplaying` – web port from **Settings → Info → Ports**. CORS `*` is allowed.
@@ -13,9 +14,9 @@ Example: `http://[server IP]:8000/api/nowplaying` – web port from **Settings �
 ## Response
 
 - Top level: `server_time` (ISO 8601 with offset), `server_time_ms` (epoch ms), `channels`.
-- Each channel: `channel`, `name`, `playing`, `current`, `next`. With `playing: false`, `current` and `next` are `null`.
-- `current` / `next`: `type` (`clip` or function such as `wait`, `pause`), `title`, `filename` (relative to media folder; `null` for functions), `item_id`, `start`, `end`, `start_ms`, `end_ms`, `duration` (after IN/OUT), `position`, `remaining` – in seconds.
-- `next` is the next real clip – Wait, Comment and Goto are skipped, loops are followed.
+- Each channel: `channel`, `name`, `playing`, `current`, `next`, `upcoming`. With `playing: false`, `current` and `next` are `null` and `upcoming` is empty.
+- `current` / `next` / `upcoming[]`: `type` (`clip` or function such as `wait`, `pause`), `title`, `filename` (relative to media folder; `null` for functions), `item_id`, `start`, `end`, `start_ms`, `end_ms`, `duration` (after IN/OUT), `position`, `remaining` – in seconds – plus `comment` and `categories` (`id`, `name`, `color`) from the [media info](Media).
+- `next` and `upcoming` contain real clips only – Wait, Comment and Goto are skipped, loops are followed. `next` is the first entry of `upcoming`.
 
 ### Example: show it on a web page
 
@@ -24,8 +25,8 @@ const auth = 'Basic ' + btoa('display:password');
 async function load() {
   const r = await fetch('http://SERVER:8000/api/nowplaying?ch=1', { headers: { Authorization: auth } });
   const c = (await r.json()).channels[0];
-  now.textContent  = c.playing ? c.current.title : 'Off air';
-  next.textContent = c.next ? c.next.title : '';
+  now.textContent  = c.playing ? (c.current.comment || c.current.title) : 'Off air';
+  next.textContent = c.next ? (c.next.comment || c.next.title) : '';
 }
 load(); setInterval(load, 5000); // countdown: end_ms − server_time_ms
 ```
