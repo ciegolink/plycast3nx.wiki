@@ -67,7 +67,7 @@ On Windows the launcher shows a tray icon – double-click it to open the web in
 
 > **Plan updates off air.** The setup also updates CasparCG, so both must be stopped. Install updates outside air time or in a maintenance window.
 
-> **Beta 3.0.11 has no expiry date.** Betas 3.0.10 and earlier stop on 1 December 2026 (Swiss time) – update before then.
+> **Betas 3.0.10 and earlier stopped on 1 December 2026** (Swiss time). Install the current setup over them – settings, playlists and media are kept. Since 3.0.13 PlyCast is no longer a beta.
 
 > **Updating from 3.0.10 or earlier:** automatic conversion is now off until you switch on modules under **Settings → Media Convert**. Files already converted are recognised and not converted again.
 
