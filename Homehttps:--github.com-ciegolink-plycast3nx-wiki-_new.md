@@ -4,7 +4,7 @@
 
 Step by step through installation, port planning, playlists, on-air operation, automation and troubleshooting – the operator guide for PlyCast 3NX, the playout control for [CasparCG](https://github.com/CasparCG/server).
 
-> **Beta 3.0.11** – no expiry date anymore. Older betas (3.0.10 and earlier) stop on 1 December 2026: update before then. See [Changelog](Changelog).
+> **PlyCast 3.0.13 RC** – release candidate after the beta phase. Betas 3.0.10 and earlier stopped on 1 December 2026: update to the current version. See [Changelog](Changelog).
 
 **The browser does not have to stay open.** The server keeps the playlist and playout state – only the PlyCast server and CasparCG must keep running.
 
