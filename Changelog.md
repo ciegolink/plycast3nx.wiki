@@ -2,7 +2,16 @@
 
 The installed version is shown under **Settings → Info**. How to update: [Installation → Updates and version](Installation#updates-and-version). Downloads: [Releases](https://github.com/ciegolink/plycast3nx/releases).
 
-## 3.0.12 – Latest
+## 3.0.13 RC – Latest
+
+- **Release candidate** for the first stable version, after the beta phase. The setup is now simply `PlyCast3NX-<version>_Setup.exe`.
+- **SFTP-only users:** a new role that sees just one folder in the media folder via SFTP and may upload, rename and delete there – no web interface. [More](Users-SFTP-API#sftp-only-users)
+- **Stay signed in while working:** the session renews itself with every use; sign-in is only needed again after 30 days without use. [More](Users-SFTP-API#sessions)
+- Fixed: on long-running systems Windows could fail to start programs (`tasklist.exe` error 0xc0000142). The CasparCG watchdog no longer starts a process every 10 seconds.
+- Windows error dialogs no longer pile up on unattended playout PCs; errors are still logged in the Event Viewer.
+- Smaller setup: the CasparCG browser cache is no longer included.
+
+## 3.0.12
 
 - **Gaps and overruns at every Fixstart:** each Fixstart shows *gap*, *overrun – will be cut*, *on time* or *in the past*. [More](Playlist-Functions#fixstart-gaps-overruns-and-repeating-days)
 - **Playlist end with date** that follows your Fixstarts, plus the time to the next Fixstart in the top bar. [More](Playlist-and-On-Air#build-a-playlist)
