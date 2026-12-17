@@ -8,12 +8,17 @@ Administrators manage accounts under **Settings → Users**: username, initial p
 |---|---|
 | **User** | Works with media, playlists, playout and templates. Can assign existing categories, Logos and CGs. No system settings, users or graphic definitions. |
 | **Administrator** | Everything a User can, plus Settings, account management, creating and editing categories/Logos/CGs, Plugin editor and server controls. |
+| **SFTP only** | Only SFTP access to one folder in the media folder – see [SFTP-only users](#sftp-only-users). No web interface, no API. |
 
 ### Passwords
 
 - **Reset another user:** **Password** in the user's row, enter a temporary password and share it securely. Current sessions become invalid; the user must change it at next sign-in.
 - **Change your own:** user menu → **Change password**. Previous sessions are invalidated.
 - **“Password pending”** means the user still has to set a personal password.
+
+### Sessions
+
+A sign-in is valid for 30 days and renews itself with every use – whoever works with PlyCast regularly stays signed in. Sign-in is needed again after 30 days without use, on another computer or browser, after deleting cookies, or when the password or role changed. Signing in elsewhere does not sign out other computers. **Sign out** in the user menu ends the session in this browser only.
 
 ## SFTP upload
 
@@ -22,6 +27,22 @@ Administrators manage accounts under **Settings → Users**: username, initial p
 - **Brute-force protection:** after 5 failed logins the IP is blocked for 10 minutes.
 - **On-air protection:** a file on air, cued or scheduled within 15 minutes cannot be overwritten, renamed or deleted – the client shows “file is on air or cued, try again later”.
 - SFTP login is unavailable while a password change is pending.
+
+### SFTP-only users
+
+For agencies or editors who only deliver files – e.g. ads into their own folder:
+
+1. **Settings → Users → New user**, role **SFTP only**.
+2. Enter a **folder** in the media folder, e.g. `ADS` or `ADS/Spots`. It is created at the first SFTP sign-in if missing.
+3. Set a password and share it securely. No password change is required – the user has no web interface.
+
+| | SFTP-only user |
+|---|---|
+| Sees | Only their folder – other media folders stay invisible |
+| May | Upload, rename, create and delete folders, delete files |
+| May not | Leave the folder, sign in to the web interface or the API |
+
+Change the folder in the user's row at any time; it applies from the next SFTP sign-in. On-air protection applies as for everyone. In PlyCast Free an SFTP-only user counts towards the limit of two users.
 
 ### Connect with FileZilla
 
