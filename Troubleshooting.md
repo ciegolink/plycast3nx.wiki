@@ -38,4 +38,7 @@
 | Pro functions gone after 30 days | The Pro trial ended – PlyCast continues as Free. Activate a key under **Settings → License**. |
 | Freeze or silence alarm on a correct clip | Clip contains a still or silence longer than the limit – adjust `output_monitor`. |
 | PlyCast doesn't start after Windows restart | Set up automatic sign-in for the Windows user. |
+| `tasklist.exe` – Application Error 0xc0000142 after long operation | Fixed in 3.0.13 – update. Until then restart the PC in a maintenance window. |
+| “This user has SFTP access only” at sign-in | The account has the role **SFTP only** – it works with an SFTP client, not in the browser. |
+| SFTP-only user can't sign in | Check the folder in the user's row: it must lie inside the media folder (no `..`, no drive letter). |
 | API returns 401 | Username and password, **API** checkbox under Settings → Users, pending password change. |
